@@ -56,7 +56,7 @@ if ($action !== '' && data_submitted()) {
             $r = license::request_trial($email);
             if ($r['ok']) {
                 $type = \core\output\notification::NOTIFY_SUCCESS;
-                $message = get_string('result_trial_sent', 'block_scormreport', s($email));
+                $message = get_string('result_trial_sent', 'block_scormreport');
             } else {
                 $message = block_scormreport_license_message($r['code']);
             }

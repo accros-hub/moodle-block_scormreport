@@ -1,4 +1,6 @@
-## Unreleased — MMRT-293 review fixes
+## 1.12.9-v175 (2026-11-22) — MMRT-293
+
+- Confirm receipt of a trial request and explain that eligible requests receive a trial key by email.
 
 - Apply Frankenstyle prefix to 33 plugin helper functions and update all call sites.
 - Add the standard GPL header to the PDF pagination helper.
