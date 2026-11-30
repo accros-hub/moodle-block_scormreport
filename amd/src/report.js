@@ -29,6 +29,8 @@ define([], function() {
             var aptThreshold = params.aptThreshold;
             var strViewtopics = params.strViewtopics;
             var strHidetopics = params.strHidetopics;
+            var sortLocale = params.locale || document.documentElement.lang || "en";
+            var localeCollator = new Intl.Collator(sortLocale, {sensitivity: "base"});
 
             // ── Columns selector modal (global view only) ──
             var colsBtn = document.getElementById("cols-toggle-btn");
@@ -123,12 +125,22 @@ define([], function() {
             var filterNota = document.getElementById("js-filter-nota");
             var filterApto = document.getElementById("js-filter-apto");
             var filterCompany = document.getElementById("js-filter-company");
+            var filterSearch = document.getElementById("js-filter-search");
             var countDiv = document.getElementById("js-filter-count");
 
             if (!filterVistos) {
  return;
 }
 
+            /**
+             * Normalize text for a locale-aware, literal free-text search.
+             *
+             * @param {string} value Text to normalize.
+             * @returns {string} Normalized search text.
+             */
+            function normalizeSearch(value) {
+                return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase(sortLocale);
+            }
             /**
              * Show only the rows that match the selected filters.
              */
@@ -137,6 +149,7 @@ define([], function() {
                 var minNota = parseFloat(filterNota.value) || 0;
                 var aptoMode = filterApto.value;
                 var companyVal = filterCompany ? filterCompany.value : "";
+                var searchValue = filterSearch ? normalizeSearch(filterSearch.value) : "";
                 var rows = document.querySelectorAll(".global-data-row");
                 var visible = 0,
 total = rows.length,
@@ -160,7 +173,9 @@ noaptos = 0;
                         || (aptoMode === "apto" && isApto)
                         || (aptoMode === "noapto" && !isApto);
                     var matchCompany = companyVal === "" || company === companyVal;
-                    var show = matchVisto && matchNota && matchApto && matchCompany;
+                    var rowText = normalizeSearch(row.innerText || "");
+                    var matchSearch = searchValue === "" || rowText.indexOf(searchValue) !== -1;
+                    var show = matchVisto && matchNota && matchApto && matchCompany && matchSearch;
 
                     row.style.display = show ? "" : "none";
                     if (show) {
@@ -193,6 +208,9 @@ noaptos = 0;
             if (filterCompany) {
  filterCompany.addEventListener("change", applyFilters);
 }
+            if (filterSearch) {
+                filterSearch.addEventListener("input", applyFilters);
+            }
             applyFilters();
 
             var resetBtn = document.getElementById("js-reset-filters");
@@ -204,6 +222,9 @@ noaptos = 0;
                     if (filterCompany) {
  filterCompany.value = "";
 }
+                    if (filterSearch) {
+                        filterSearch.value = "";
+                    }
                     applyFilters();
                 });
             }
@@ -238,7 +259,7 @@ noaptos = 0;
                     if (!isNaN(numA) && !isNaN(numB)) {
                         result = numA - numB;
                     } else {
-                        result = valA.localeCompare(valB, "es", {sensitivity: "base"});
+                        result = localeCollator.compare(valA, valB);
                     }
                     return asc ? result : -result;
                 });

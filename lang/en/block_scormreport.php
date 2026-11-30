@@ -62,6 +62,7 @@ $string['channelinternalonly'] = '💬 Internal message only';
 $string['choosecolumns'] = 'Columns';
 $string['choosecolumns_desc'] = 'Select the columns you want to see:';
 $string['clearfilters'] = 'Clear filters';
+$string['searchreport'] = 'Search report';
 $string['company'] = 'Company';
 $string['completed'] = 'Completed';
 $string['compliance_locked_courses'] = '{$a} course(s) are not included because they started after the Course Report license ended.';

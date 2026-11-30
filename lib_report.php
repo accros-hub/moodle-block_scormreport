@@ -561,8 +561,8 @@ function block_scormreport_get_data($courseid, $userid, $scormid, $context, $cou
             'seen'         => $seen,
             'passed'       => $passed,
             'scormdetails' => $scormdetails,
-            'firstaccess'    => !empty($firstaccesses) ? userdate(min($firstaccesses), '%d/%m/%Y %H:%M') : '-',
-            'lastaccess'     => !empty($lastaccesses) ? userdate(max($lastaccesses), '%d/%m/%Y %H:%M') : '-',
+            'firstaccess'    => !empty($firstaccesses) ? userdate(min($firstaccesses), get_string('strftimedatetimeshort', 'langconfig')) : '-',
+            'lastaccess'     => !empty($lastaccesses) ? userdate(max($lastaccesses), get_string('strftimedatetimeshort', 'langconfig')) : '-',
             'firstaccess_ts' => !empty($firstaccesses) ? min($firstaccesses) : 0,
             'lastaccess_ts'  => !empty($lastaccesses) ? max($lastaccesses) : 0,
             'userid'       => $student->id,
@@ -633,8 +633,8 @@ function block_scormreport_build_singlesco($scorm, $student, $attemptid, $elemen
         'seconds'        => $totalseconds,
         'score'          => $score,
         'status'         => $status,
-        'firstaccess'    => $fats ? userdate($fats, '%d/%m/%Y %H:%M') : '-',
-        'lastaccess'     => $lats ? userdate($lats, '%d/%m/%Y %H:%M') : '-',
+        'firstaccess'    => $fats ? userdate($fats, get_string('strftimedatetimeshort', 'langconfig')) : '-',
+        'lastaccess'     => $lats ? userdate($lats, get_string('strftimedatetimeshort', 'langconfig')) : '-',
         'firstaccess_ts' => $fats,
         'lastaccess_ts'  => $lats,
         'multisco'       => false,
@@ -682,8 +682,8 @@ function block_scormreport_build_multisco($scorm, $student, $attemptid, $element
         }
 
         $acc = $scoaccessmap[$student->id][$scorm->id][$sco->id] ?? null;
-        $fa = ($acc && !empty($acc->fa)) ? userdate($acc->fa, '%d/%m/%Y %H:%M') : '-';
-        $la = ($acc && !empty($acc->la)) ? userdate($acc->la, '%d/%m/%Y %H:%M') : '-';
+        $fa = ($acc && !empty($acc->fa)) ? userdate($acc->fa, get_string('strftimedatetimeshort', 'langconfig')) : '-';
+        $la = ($acc && !empty($acc->la)) ? userdate($acc->la, get_string('strftimedatetimeshort', 'langconfig')) : '-';
         if ($acc && !empty($acc->fa) && $acc->fa < $firstaccess) {
             $firstaccess = $acc->fa;
         }
@@ -712,8 +712,8 @@ function block_scormreport_build_multisco($scorm, $student, $attemptid, $element
         'seconds'        => $totalseconds,
         'score'          => $score,
         'status'         => $globalstatus,
-        'firstaccess'    => $fats ? userdate($fats, '%d/%m/%Y %H:%M') : '-',
-        'lastaccess'     => $lats ? userdate($lats, '%d/%m/%Y %H:%M') : '-',
+        'firstaccess'    => $fats ? userdate($fats, get_string('strftimedatetimeshort', 'langconfig')) : '-',
+        'lastaccess'     => $lats ? userdate($lats, get_string('strftimedatetimeshort', 'langconfig')) : '-',
         'firstaccess_ts' => $fats,
         'lastaccess_ts'  => $lats,
         'multisco'       => true,

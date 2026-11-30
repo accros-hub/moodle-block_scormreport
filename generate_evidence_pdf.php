@@ -88,8 +88,8 @@ if (!empty($logofiles)) {
 }
 
 // Course dates
-$startdate = $course->startdate ? userdate($course->startdate, '%d/%m/%Y') : '-';
-$enddate = $course->enddate ? userdate($course->enddate, '%d/%m/%Y') : '-';
+$startdate = $course->startdate ? userdate($course->startdate, get_string('strftimedate', 'langconfig')) : '-';
+$enddate = $course->enddate ? userdate($course->enddate, get_string('strftimedate', 'langconfig')) : '-';
 
 /**
  * Draw a two-column label:value row where both cells wrap and the row height
@@ -188,7 +188,7 @@ $pdf->SetXY(55, 5);
 $pdf->MultiCell($pw - 40, 6, strtoupper($str('evidencetitle', '')), 0, 'C', false, 1, 55, 5);
 $pdf->SetFont('helvetica', '', 9);
 $pdf->SetXY(55, 17);
-$pdf->Cell($pw - 40, 5, $str('generatedon', userdate(time(), '%d/%m/%Y %H:%M')), 0, 1, 'C');
+$pdf->Cell($pw - 40, 5, $str('generatedon', userdate(time(), get_string('strftimedatetimeshort', 'langconfig'))), 0, 1, 'C');
 
 $pdf->SetTextColor(0, 0, 0);
 $pdf->SetY(35);
@@ -366,7 +366,7 @@ $pdf->Ln(3);
 
 $pdf->SetFont('helvetica', '', 10);
 $pdf->Cell($pw, 7, $str('signedby') . ': ' . fullname($USER), 0, 1, 'L');
-$pdf->Cell($pw, 7, $str('signdate') . ': ' . userdate(time(), '%d/%m/%Y'), 0, 1, 'L');
+$pdf->Cell($pw, 7, $str('signdate') . ': ' . userdate(time(), get_string('strftimedate', 'langconfig')), 0, 1, 'L');
 $pdf->Ln(15);
 
 // Signature line

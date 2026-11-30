@@ -1,5 +1,5 @@
 <?php
-// This file is part of Moodle - https://moodle.org/
+// This file is part of Moodle - http://moodle.org/
 //
 // Moodle is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -8,19 +8,374 @@
 //
 // Moodle is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+// along with Moodle. If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Spanish trial request strings for SCORM Report.
+ * Strings for component 'block_scormreport', language 'es'.
  *
- * @package   block_scormreport
- * @copyright 2026 Accros Business Solutions
- * @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package    block_scormreport
+ * @copyright  2026 Accros Business Solutions
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+defined('MOODLE_INTERNAL') || die();
+
+$string['actions'] = 'Acciones';
+$string['activate_success'] = 'Licencia activada correctamente hasta {$a}.';
+$string['activedays'] = 'Días con actividad';
+$string['activetime'] = 'Tiempo de actividad';
+$string['activities'] = 'actividades';
+$string['activity'] = 'Actividad';
+$string['activitymethodology'] = 'Tiempo estimado a partir de los eventos registrados en Moodle, agrupados en sesiones con un intervalo máximo de inactividad de 30 minutos. No representa necesariamente el tiempo efectivo de conexión.';
+$string['addtoall_queued'] = 'Tarea añadida a la cola. El bloque se añadirá a todos los cursos en la próxima ejecución del cron.';
+$string['allscorms'] = 'Todos los temas';
+$string['allstudents'] = 'Todos los alumnos';
+$string['answercorrect'] = 'Correcta';
+$string['answerincorrect'] = 'Incorrecta';
+$string['answerresult'] = 'Resultado';
+$string['apply'] = 'Aplicar';
+$string['apt'] = 'Alcanza el umbral';
+$string['attempts_count'] = 'Intentos';
+$string['attemptstotal'] = 'Intentos';
+$string['autoreminder_body'] = 'Tu progreso en el curso «{$a->course}» es del {$a->pct} %, por debajo del {$a->threshold} % requerido. Te animamos a retomar la formación.';
+$string['autoreminder_off'] = 'Recordatorios automáticos: DESACTIVADOS';
+$string['autoreminder_on'] = 'Recordatorios automáticos: ACTIVADOS';
+$string['autoreminder_subject'] = 'Recordatorio de formación: {$a}';
+$string['avgscore'] = 'Calificación media';
+$string['avgsuperados'] = 'Media de temas superados (curso)';
+$string['avgvistos'] = 'Media de temas vistos (curso)';
+$string['back'] = '← Volver al curso';
+$string['backtoreport'] = '← Volver al informe';
+$string['cancel'] = 'Cancelar';
+$string['channelboth'] = 'Correo electrónico + mensaje interno';
+$string['channelbothdesc'] = 'Se envía simultáneamente por ambos canales.';
+$string['channelemail'] = 'Solo correo electrónico';
+$string['channelemaildesc'] = 'El mensaje se envía al correo externo del alumno. Requiere que SMTP esté configurado.';
+$string['channelemailonly'] = '📧 Solo correo electrónico';
+$string['channelinternal'] = 'Solo mensaje interno';
+$string['channelinternaldesc'] = 'El mensaje aparece en la bandeja de entrada de Moodle del alumno. No requiere SMTP.';
+$string['channelinternalonly'] = '💬 Solo mensaje interno';
+$string['choosecolumns'] = 'Columnas';
+$string['choosecolumns_desc'] = 'Selecciona las columnas que quieres ver:';
+$string['clearfilters'] = 'Borrar filtros';
+$string['searchreport'] = 'Buscar en el informe';
+$string['company'] = 'Empresa';
+$string['completed'] = 'Completado';
+$string['compliance_locked_courses'] = 'Cursos excluidos: {$a}, porque comenzaron después de la fecha de caducidad de la licencia de Course Report.';
+$string['compliancealerts'] = 'Alertas de seguimiento';
+$string['compliancelink'] = 'Seguimiento global de cursos';
+$string['compliancetitle'] = 'Seguimiento global de cursos';
+$string['composemessage'] = 'Redactar mensaje';
+$string['confirmsendn'] = '¿Enviar a {$a} alumno(s) a través del canal seleccionado?';
+$string['connectionlog'] = 'Registro estimado de actividad';
+$string['connections'] = 'Conexiones';
+$string['connectionsbutton'] = '🌐 Conexiones';
+$string['connectionscount_label'] = 'Número de sesiones';
+$string['connectionsdaily'] = 'Resumen diario de conexiones';
+$string['connectionsmethodology'] = 'El tiempo dedicado al curso se muestra en el informe del curso.';
+$string['connectionsreporttitle'] = 'Informe de conexiones';
+$string['connectiontime_label'] = 'Tiempo de actividad estimado';
+$string['coursedata'] = 'Datos del curso';
+$string['coursedates_label'] = 'Fechas';
+$string['coursegeneral'] = 'Curso (vista general)';
+$string['coursehours_label'] = 'Horas certificadas';
+$string['coursehourslabel'] = '{$a} horas';
+$string['coursename'] = 'Nombre del curso';
+$string['coursename_label'] = 'Curso';
+$string['date'] = 'Fecha';
+$string['days'] = 'días';
+$string['deadline_atrisk'] = 'En riesgo';
+$string['deadline_finished'] = 'Plazo vencido';
+$string['deadline_nodate'] = 'Sin fecha límite';
+$string['deadline_ontrack'] = 'Dentro del plazo';
+$string['deadline_tight'] = 'Plazo ajustado';
+$string['deadlinestatus'] = 'Estado del progreso';
+$string['definerecipients'] = 'Definir los alumnos destinatarios';
+$string['diploma'] = 'Diploma';
+$string['dni'] = 'DNI';
+$string['dni_label'] = 'DNI';
+$string['downloadpdf'] = 'Descargar PDF';
+$string['email'] = 'Correo electrónico';
+$string['email_label'] = 'Correo electrónico';
+$string['emailsentto'] = '📧 Correo enviado a <strong>{$a->count}</strong> alumno(s): {$a->names}';
+$string['evaluationdetail'] = 'Detalle de la evaluación (último intento)';
+$string['evidencebutton'] = '📋 Informe individual por alumno';
+$string['evidencefooter'] = 'Este documento se ha generado automáticamente mediante el sistema de gestión de la formación. Los datos reflejan la actividad registrada por la plataforma a fecha de emisión.';
+$string['evidencetitle'] = 'Informe de evidencias de cumplimiento formativo';
+$string['exportexcel'] = 'Exportar a Excel';
+$string['exportpdf'] = 'Exportar a PDF';
+$string['failed'] = 'Fallido';
+$string['filter_active'] = 'Cursos activos';
+$string['filter_all'] = 'Todos';
+$string['filter_recent'] = 'Últimos 2 meses';
+$string['filterall'] = 'Todos';
+$string['filterallcompanies'] = 'Todas las empresas';
+$string['filterby'] = 'Filtrar por alumno:';
+$string['filtercompany'] = 'Filtrar por empresa';
+$string['filterdisplay'] = 'Mostrar';
+$string['filterminpassed'] = '% mínimo de temas superados';
+$string['filterminscore'] = 'Calificación mínima';
+$string['filternominscore'] = 'Sin mínimo';
+$string['filtershow'] = 'Mostrar';
+$string['final_apt'] = 'Apto';
+$string['final_notapt'] = 'No apto';
+$string['firstaccess'] = 'Primer acceso';
+$string['firstconn'] = 'Primera conexión';
+$string['fullname_label'] = 'Nombre completo';
+$string['fullreport'] = 'Informe completo';
+$string['generatedon'] = 'Generado el {$a}';
+$string['gotosettings'] = 'Configuración';
+$string['hello'] = 'Hola';
+$string['hereyourprogress'] = 'aquí puedes consultar tu progreso en este curso.';
+$string['hideanswers'] = 'Ocultar respuestas';
+$string['hidetopics'] = 'Ocultar temas';
+$string['hoursfieldname'] = 'Horas';
+$string['incomplete'] = 'Incompleto';
+$string['inprogress_no'] = 'Por debajo del umbral';
+$string['inprogress_ok'] = 'Alcanza el umbral';
+$string['internalsentto'] = '💬 Mensaje interno enviado a <strong>{$a}</strong> alumno(s).';
+$string['ipaddresses'] = 'Direcciones IP';
+$string['lastaccess'] = 'Último acceso';
+$string['lastconn'] = 'Última conexión';
+$string['license_activate_button'] = 'Activar';
+$string['license_active_until'] = 'Licencia activa hasta {$a}';
+$string['license_back_settings'] = '← Volver a la configuración del plugin';
+$string['license_check_button'] = 'Comprobar ahora';
+$string['license_expired_on'] = 'La licencia caducó el {$a}';
+$string['license_heading'] = 'Licencia';
+$string['license_key_desc'] = 'Pega la clave de licencia que recibiste por correo (ACC-XXXX-XXXX-XXXX-XXXX). Si compraste el plugin en Moodle Marketplace, la clave se envía a la dirección de correo utilizada para la compra.';
+$string['license_key_ending'] = 'Clave terminada en {$a}';
+$string['license_key_heading'] = 'Activar con una clave de licencia';
+$string['license_lastcheck'] = 'Última comprobación con el servidor de licencias: {$a->time} — {$a->result}';
+$string['license_manage'] = 'Gestionar licencia';
+$string['license_none'] = 'Este Moodle aún no tiene una licencia de Course Report. Solicita la prueba gratuita o activa tu clave.';
+$string['license_page_title'] = 'Licencia de Course Report';
+$string['license_ref'] = 'Licencia {$a}';
+$string['license_release_button'] = 'Retirar la licencia de este Moodle';
+$string['license_release_confirm'] = '¿Retirar la licencia de este Moodle? Los cursos que ya hayan comenzado conservarán aquí su informe; los cursos que comiencen a partir de ahora quedarán bloqueados hasta que vuelvas a activar una clave. No se borrará ningún dato.';
+$string['license_release_desc'] = 'La licencia se comprueba automáticamente con el servidor de licencias de Accros. Si vas a trasladar Moodle a otro servidor, retira primero la licencia de este sitio para poder activarla en el nuevo.';
+$string['license_revoked_status'] = 'La licencia se ha cancelado. El informe está bloqueado en todos los cursos.';
+$string['license_scope_desc'] = 'Cuando caduque la licencia, el informe seguirá funcionando en los cursos que comenzaron en esa fecha o antes, por lo que no afectará a los cursos en marcha ni a los finalizados. Los cursos que comiencen después (cursos nuevos o copias) quedarán bloqueados hasta que se renueve la licencia. Si la licencia se suspende o se cancela, se bloquearán todos los cursos.';
+$string['license_site'] = 'Este Moodle: {$a}';
+$string['license_suspended_status'] = 'La licencia está suspendida. El informe está bloqueado en todos los cursos.';
+$string['license_trial_button'] = 'Solicitar clave de prueba';
+$string['license_trial_desc'] = 'Introduce tu correo electrónico para solicitar una clave que active la prueba gratuita con todas las funcionalidades en este sitio Moodle.';
+$string['license_trial_email'] = 'Correo electrónico';
+$string['license_trial_ended_on'] = 'La prueba finalizó el {$a}';
+$string['license_trial_heading'] = 'Prueba gratuita con todas las funcionalidades';
+$string['license_trial_privacy'] = 'Tu correo electrónico y la dirección de este sitio Moodle se envían únicamente a Accros Business Solutions para gestionar la licencia.';
+$string['license_trial_until'] = 'Prueba gratuita activa hasta {$a}';
+$string['licenselocked'] = 'La licencia de Course Report no cubre este curso.';
+$string['locked_activate_button'] = 'Activar licencia';
+$string['locked_blocked_desc'] = 'La licencia de Course Report de este Moodle se ha suspendido, por lo que el informe está bloqueado en todos los cursos. El administrador del sitio puede consultar la licencia en Administración del sitio → Plugins → Bloques → Course Report → Gestionar licencia.';
+$string['locked_course_desc'] = 'La licencia de Course Report caducó el {$a}. El informe sigue disponible en los cursos que comenzaron en esa fecha o antes. Este curso comenzó después, por lo que permanecerá bloqueado hasta que se renueve la licencia en la página del plugin en Moodle Marketplace. El administrador del sitio puede consultar la licencia en Administración del sitio → Plugins → Bloques → Course Report → Gestionar licencia.';
+$string['locked_course_title'] = 'Informe no disponible para este curso';
+$string['locked_none_desc'] = 'Activa la prueba gratuita o introduce la clave de licencia en Administración del sitio → Plugins → Bloques → Course Report → Gestionar licencia.';
+$string['locked_none_title'] = 'Licencia no activada';
+$string['locked_revoked_title'] = 'Licencia cancelada';
+$string['locked_suspended_title'] = 'Licencia suspendida';
+$string['logentries'] = 'Entradas del registro';
+$string['markedanswer'] = 'Respuesta marcada';
+$string['messageautobody'] = 'El texto del mensaje va en el cuerpo.';
+$string['messageautobuilds'] = 'El mensaje se genera automáticamente:';
+$string['messageautofooter'] = 'Al final se añaden automáticamente el nombre del curso, el porcentaje de SCO superados y la fecha.';
+$string['messageautogreeting'] = 'El saludo <em>«Hola, [nombre del alumno]»</em> se añade automáticamente.';
+$string['messagelabel'] = 'Mensaje';
+$string['messageprovider:progressreminder'] = 'Recordatorios de progreso formativo';
+$string['multisco'] = 'Múltiple';
+$string['mystudentreport'] = 'Mi progreso en el curso';
+$string['noactivitylabel'] = 'Sin actividad';
+$string['noanswers'] = 'No hay respuestas registradas para esta evaluación.';
+$string['noconnections'] = 'No hay conexiones registradas para este alumno.';
+$string['nocoursesfound'] = 'No se han encontrado cursos con el bloque instalado.';
+$string['nodata'] = 'No hay datos disponibles para este curso.';
+$string['noinactivebelow'] = 'ℹ Ningún alumno está por debajo del {$a} % de SCO superados.';
+$string['norecipients'] = '✉ No hay alumnos destinatarios';
+$string['norecipientsbelow'] = 'No hay alumnos con menos del {$a} % de SCO superados.';
+$string['notapt'] = 'Por debajo del umbral';
+$string['notattempted'] = 'No intentado';
+$string['notenrolled'] = 'El alumno no está matriculado en este curso.';
+$string['notutors'] = 'Este curso no tiene usuarios con rol de tutor.';
+$string['oftopicspassed'] = 'de SCO superados';
+$string['onlyapt'] = 'Solo quienes alcanzan el umbral ✅';
+$string['onlynotapt'] = 'Solo quienes están por debajo del umbral ❌';
+$string['passed'] = 'Superado';
+$string['pctdeadline'] = '% del plazo';
+$string['pctpassed_label'] = '% superado';
+$string['pctscos'] = '% de temas superados';
+$string['pctsuperados'] = '% de temas superados';
+$string['pcttimecourse'] = '% del tiempo del curso';
+$string['pctvistos'] = '% de temas vistos';
+$string['pdftitle'] = 'Course Report - {$a}';
+$string['pluginname'] = 'Course Report';
+$string['previewfor'] = '👁 Vista previa — datos de {$a}';
+$string['printconnections'] = 'Imprimir conexiones';
+$string['printreport'] = 'Imprimir informe';
+$string['privacy:metadata:core_message'] = 'El plugin envía recordatorios mediante el sistema de mensajería de Moodle.';
+$string['privacy:metadata:exports'] = 'El plugin genera informes exportables (Excel, CSV, PDF) que pueden incluir datos personales.';
+$string['privacy:metadata:exports:email'] = 'Dirección de correo electrónico del alumno.';
+$string['privacy:metadata:exports:fullname'] = 'Nombre completo del alumno.';
+$string['privacy:metadata:exports:idnumber'] = 'Número de identificación del alumno.';
+$string['privacy:metadata:licensing'] = 'Para gestionar la licencia, el plugin envía datos de este sitio Moodle al servidor de licencias de Accros (clientes.accros.es).';
+$string['privacy:metadata:licensing:email'] = 'Correo electrónico introducido por el administrador al solicitar la prueba gratuita.';
+$string['privacy:metadata:licensing:siteurl'] = 'Dirección de este sitio Moodle.';
+$string['privacy:metadata:licensing:versions'] = 'Versiones de Moodle y del plugin.';
+$string['privacy:metadata:notif'] = 'Registro de los recordatorios enviados a los alumnos.';
+$string['privacy:metadata:notif:channel'] = 'Canal de envío (correo electrónico, interno, ambos, automático).';
+$string['privacy:metadata:notif:courseid'] = 'ID del curso.';
+$string['privacy:metadata:notif:progress'] = 'Porcentaje de progreso del alumno cuando se envió el recordatorio.';
+$string['privacy:metadata:notif:reason'] = 'Motivo del recordatorio.';
+$string['privacy:metadata:notif:senderid'] = 'ID del usuario que envió el recordatorio.';
+$string['privacy:metadata:notif:status'] = 'Estado del envío (enviado, fallido).';
+$string['privacy:metadata:notif:threshold'] = 'Umbral configurado en el momento del envío.';
+$string['privacy:metadata:notif:timecreated'] = 'Fecha y hora de envío.';
+$string['privacy:metadata:notif:userid'] = 'ID del alumno que recibió el recordatorio.';
+$string['privacy:metadata:preference:columns'] = 'Columnas opcionales del informe elegidas por el usuario, visibles en pantalla y en las exportaciones.';
+$string['progressbystudent'] = 'Desplegar para ver el progreso del alumno';
+$string['progresscolumn'] = 'Progreso total';
+$string['questionno'] = 'Pregunta';
+$string['recipientlist'] = 'Alumnos que recibirán el mensaje ({$a})';
+$string['remindercourse'] = 'Curso: {$a}';
+$string['reminderdate'] = 'Fecha: {$a}';
+$string['reminderdefaultmessage'] = 'Te escribimos para recordarte que tu progreso en el curso todavía no es suficiente para obtener la certificación.
+
+Te animamos a continuar con tu formación lo antes posible.
+
+Si tienes alguna duda, no dudes en contactar con nosotros.
+
+Un saludo,
+El equipo de formación';
+$string['reminderdefaultsubject'] = 'Recordatorio de formación: {$a}';
+$string['remindergreeting'] = 'Hola, {$a}:';
+$string['reminderprogress'] = 'Tu progreso actual: {$a} de temas superados';
+$string['reportdesc'] = 'Consulta el informe detallado de actividad de los alumnos matriculados.';
+$string['reporttitle'] = 'Course Report';
+$string['result_bad_request'] = 'El servidor de licencias ha rechazado la solicitud. Contacta con el soporte del plugin.';
+$string['result_expired'] = 'La licencia ha caducado. Renuévala en la página del plugin en Moodle Marketplace.';
+$string['result_install_limit'] = 'Esta licencia ya está activa en el número máximo de sitios Moodle. Retírala primero del sitio anterior o contacta con el soporte del plugin.';
+$string['result_invalid_email'] = 'Introduce una dirección de correo electrónico válida.';
+$string['result_invalid_site'] = 'La dirección de este sitio Moodle no es válida para la licencia.';
+$string['result_invalid_token'] = 'La licencia guardada en este Moodle no es válida. Vuelve a activar la clave.';
+$string['result_label'] = 'Resultado';
+$string['result_mail_failed'] = 'No se pudo enviar el correo. Inténtalo más tarde o contacta con el soporte del plugin.';
+$string['result_no_token'] = 'No hay ninguna licencia que comprobar en este Moodle.';
+$string['result_not_found'] = 'Esa clave no existe. Comprueba que la has copiado correctamente.';
+$string['result_pending_payment'] = 'Esta licencia está pendiente de pago. Se activará en cuanto se confirme el pago.';
+$string['result_rate_limited'] = 'Se han realizado demasiados intentos. Vuelve a intentarlo dentro de una hora.';
+$string['result_released'] = 'La licencia se ha retirado de este Moodle. Ya puedes activarla en otro sitio.';
+$string['result_revoked'] = 'Esta licencia se ha cancelado. Contacta con el soporte del plugin.';
+$string['result_server_error'] = 'No se pudo contactar con el servidor de licencias. La licencia actual seguirá funcionando; inténtalo más tarde.';
+$string['result_suspended'] = 'Esta licencia está suspendida. Contacta con el soporte del plugin.';
+$string['result_trial_active'] = 'Prueba gratuita activa.';
 $string['result_trial_sent'] = 'Hemos recibido tu solicitud de prueba. Si cumple los requisitos, recibirás un correo con la clave de prueba. Introdúcela aquí cuando llegue.';
 $string['result_trial_sent_short'] = 'Solicitud de prueba recibida. Si cumple los requisitos, recibirás un correo con la clave de prueba.';
+$string['result_trial_used'] = 'La prueba gratuita ya se ha utilizado en este Moodle o con esta dirección de correo.';
+$string['result_unknown_product'] = 'El servidor de licencias no reconoce este plugin. Contacta con el soporte del plugin.';
+$string['result_valid'] = 'Licencia activa.';
+$string['result_wrong_product'] = 'Esa clave corresponde a otro plugin de Accros.';
+$string['result_wrong_site'] = 'Esta clave de prueba se solicitó para otro sitio Moodle.';
+$string['savecolumns'] = 'Guardar';
+$string['score'] = 'Calificación media';
+$string['scoreavg_label'] = 'Calificación media';
+$string['scormfilter'] = 'Filtrar por tema:';
+$string['scormname'] = 'Tema';
+$string['scormreport:addinstance'] = 'Añadir un bloque Course Report';
+$string['scormreport:export'] = 'Exportar datos del informe (Excel, PDF)';
+$string['scormreport:myaddinstance'] = 'Añadir un bloque Course Report al Área personal';
+$string['scormreport:sendreminders'] = 'Enviar recordatorios a alumnos inactivos';
+$string['scormreport:viewcompliance'] = 'Ver el panel de cumplimiento formativo (todos los cursos)';
+$string['scormreport:viewownreport'] = 'Ver el informe de progreso propio';
+$string['scormreport:viewreports'] = 'Ver el informe completo de todos los alumnos';
+$string['scormtime_label'] = 'Tiempo registrado en SCORM';
+$string['scormtotal_label'] = 'Total de temas';
+$string['scoslabel'] = 'temas';
+$string['selectpercentfirst'] = 'Selecciona arriba un porcentaje para ver los alumnos destinatarios.';
+$string['sendchannel'] = 'Canal de envío';
+$string['senderrors'] = 'Envíos fallidos: {$a}.';
+$string['sendreminder'] = 'Enviar recordatorio';
+$string['sendremindertitle'] = 'Enviar recordatorio — {$a}';
+$string['sendtobelow'] = 'Enviar a alumnos con menos de';
+$string['sendtocount'] = '✉ Enviar a {$a} alumno(s)';
+$string['sessionscount_label'] = 'Sesiones estimadas';
+$string['setting_add_to_all'] = 'Añadir a cursos existentes';
+$string['setting_add_to_all_button'] = 'Añadir a todos los cursos existentes';
+$string['setting_add_to_all_desc'] = 'Al instalarlo, el bloque NO se añade automáticamente a los cursos existentes. Pulsa el botón para añadirlo a todos los cursos actuales.';
+$string['setting_apt_threshold'] = 'Umbral para aprobar (%)';
+$string['setting_apt_threshold_desc'] = 'Porcentaje mínimo de SCO superados para considerar que un alumno alcanza el umbral. Predeterminado: 75.';
+$string['setting_auto_add_new'] = 'Añadir automáticamente a cursos nuevos';
+$string['setting_auto_add_new_desc'] = 'Si se activa, el bloque se añadirá automáticamente al crear un curso.';
+$string['setting_autoreminder_days'] = 'Días de inactividad';
+$string['setting_autoreminder_days_desc'] = 'Número de días sin acceder al curso para considerar que un alumno está inactivo. Predeterminado: 7.';
+$string['setting_autoreminder_enabled'] = 'Activar recordatorios automáticos';
+$string['setting_autoreminder_enabled_desc'] = 'Si se activa, el sistema enviará mensajes internos automáticos a los alumnos que no hayan accedido al curso durante el número de días configurado y estén por debajo del umbral.';
+$string['setting_autoreminder_heading'] = 'Recordatorios automáticos';
+$string['setting_autoreminder_heading_desc'] = 'Envía recordatorios automáticos a los alumnos inactivos. La tarea se ejecuta a diario a las 7:00.';
+$string['setting_autoreminder_threshold'] = 'Umbral del recordatorio (%)';
+$string['setting_autoreminder_threshold_desc'] = 'Solo se enviará un recordatorio a los alumnos que tengan menos de este porcentaje de SCO superados. Predeterminado: 75.';
+$string['setting_dashboard_heading'] = 'Acceso al panel de cumplimiento formativo';
+$string['setting_dashboard_heading_desc'] = 'Define qué roles pueden ver el panel de cumplimiento formativo y qué cursos se muestran.';
+$string['setting_dashboard_roles_all'] = 'Roles que ven TODOS los cursos';
+$string['setting_dashboard_roles_all_desc'] = 'Los usuarios con estos roles a nivel de sistema ven todos los cursos en el panel. Los administradores del sitio siempre los ven todos.';
+$string['setting_dashboard_roles_own'] = 'Roles que ven SOLO sus cursos';
+$string['setting_dashboard_roles_own_desc'] = 'Los usuarios con estos roles solo ven los cursos en los que están matriculados con ese rol.';
+$string['setting_deadline_tolerance'] = 'Tolerancia del plazo (puntos)';
+$string['setting_deadline_tolerance_desc'] = 'Diferencia en puntos entre el porcentaje de plazo transcurrido y el progreso del alumno que activa el indicador de estado. Si se supera este valor, el alumno se marca en rojo. Predeterminado: 15.';
+$string['setting_default_channel'] = 'Canal de recordatorio predeterminado';
+$string['setting_default_channel_desc'] = 'Canal seleccionado inicialmente al abrir la pantalla de recordatorios.';
+$string['setting_hours_field'] = 'Campo de horas del curso';
+$string['setting_hours_field_desc'] = 'Nombre corto del campo personalizado del curso que contiene las horas estimadas. Predeterminado: hours. Durante la instalación se utiliza un campo existente llamado «horas», si lo hay. Si tu sitio usa ese nombre corto para otro fin, cambia este valor para evitar cálculos incorrectos.';
+$string['setting_install_heading'] = 'Instalación del bloque';
+$string['setting_install_heading_desc'] = 'Configura cómo se añade el bloque a los cursos.';
+$string['setting_tutor_heading'] = 'Actividad de tutores';
+$string['setting_tutor_roles'] = 'Roles de tutor';
+$string['setting_tutor_roles_desc'] = 'Roles incluidos en la vista «Actividad de tutores». De forma predeterminada, se incluyen los roles de profesor con o sin permisos de edición.';
+$string['sheettitle'] = 'Course Report';
+$string['showingxofy'] = 'Mostrando <strong>{$a->visible}</strong> de <strong>{$a->total}</strong> alumnos';
+$string['signatureplace'] = 'Firma y sello';
+$string['signdate'] = 'Fecha de firma';
+$string['signedby'] = 'Firmado por';
+$string['smtpnotconfigured'] = 'No se ha enviado el correo porque Moodle no tiene configurado el servidor SMTP. Contacta con el administrador o utiliza el canal de mensaje interno.';
+$string['smtpnotconfiguredwarn'] = 'Esta plataforma no tiene configurado el servidor SMTP. No se podrán enviar correos. Utiliza el canal de mensaje interno o contacta con el administrador.';
+$string['status'] = 'Estado';
+$string['student'] = 'Alumno';
+$string['studentdata'] = 'Datos del alumno';
+$string['studentlabel'] = 'Alumno: {$a->name}  |  Correo electrónico: {$a->email}';
+$string['studentreportdesc'] = 'Consulta tu progreso personal en los temas de este curso.';
+$string['studentsatrisk'] = 'En riesgo';
+$string['subjectlabel'] = 'Asunto';
+$string['task_autoreminder'] = 'Enviar recordatorios automáticos de formación';
+$string['task_refresh_license'] = 'Actualizar la licencia de Course Report';
+$string['time_all_attempts'] = 'Tiempo total (todos los intentos)';
+$string['timecourse'] = 'Tiempo en el curso';
+$string['timescorm'] = 'Tiempo total';
+$string['timetotal'] = 'Tiempo total';
+$string['topicbreakdown'] = 'Desglose de actividad';
+$string['topicscolumn'] = 'Temas';
+$string['topicslabel'] = '{$a->passed}/{$a->total} temas';
+$string['topicspassed'] = 'Temas superados';
+$string['topicsseen'] = 'Temas vistos';
+$string['totalcourses'] = 'Total de cursos';
+$string['totalscorms'] = 'Total de temas';
+$string['totalstudents'] = 'Total de alumnos';
+$string['trial_days_left'] = 'Prueba gratuita: quedan {$a} días';
+$string['tutor'] = 'Tutor';
+$string['tutoractivity'] = 'Actividad de tutores';
+$string['tutoractivity_desc'] = 'Tutores de este curso (profesores con o sin permisos de edición) y su actividad en el curso, obtenida de los registros de Moodle.';
+$string['tutorconnections'] = 'Conexiones';
+$string['tutorday'] = 'Día';
+$string['tutordayconnections'] = 'Conexiones';
+$string['tutorfirstconnection'] = 'Primera conexión';
+$string['tutorlastconnection'] = 'Última conexión';
+$string['tutorrole'] = 'Rol';
+$string['tutorsignature'] = 'Firma del tutor';
+$string['username'] = 'Nombre de usuario';
+$string['viewanswers'] = 'Ver respuestas';
+$string['viewingdetail'] = 'Vista detallada — desglose por tema';
+$string['viewmyreport'] = 'Ver mi progreso';
+$string['viewreport'] = 'Ver informe completo';
+$string['viewtopics'] = 'Ver temas';
+$string['xofy_passed'] = '{$a->passed}/{$a->total} superados';

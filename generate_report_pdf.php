@@ -53,8 +53,8 @@ $detaildata  = $reportdata['detaildata'];
 $scorms      = $reportdata['scorms'];
 $coursehours = $reportdata['coursehours'];
 
-$startdate = !empty($course->startdate) ? userdate($course->startdate, '%d/%m/%Y') : '-';
-$enddate   = !empty($course->enddate) ? userdate($course->enddate, '%d/%m/%Y') : '-';
+$startdate = !empty($course->startdate) ? userdate($course->startdate, get_string('strftimedate', 'langconfig')) : '-';
+$enddate   = !empty($course->enddate) ? userdate($course->enddate, get_string('strftimedate', 'langconfig')) : '-';
 
 // Logo (compatible with local and remote S3 storage)
 $logopath = '';
@@ -168,7 +168,7 @@ function block_scormreport_draw_header($pdf, $course, $startdate, $enddate, $cou
 
     $pdf->SetFont('helvetica', 'I', 7);
     $pdf->SetXY(10, 21);
-    $pdf->Cell($pw - 20, 5, $str('generatedon', userdate(time(), '%d/%m/%Y %H:%M')), 0, 1, 'C');
+    $pdf->Cell($pw - 20, 5, $str('generatedon', userdate(time(), get_string('strftimedatetimeshort', 'langconfig'))), 0, 1, 'C');
 
     $pdf->SetTextColor(0, 0, 0);
     $pdf->SetY(32);

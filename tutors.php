@@ -72,7 +72,7 @@ if (empty($tutors)) {
 }
 
 $fmt = function (int $ts): string {
-    return $ts ? userdate($ts, '%d/%m/%Y %H:%M') : '-';
+    return $ts ? userdate($ts, get_string('strftimedatetimeshort', 'langconfig')) : '-';
 };
 
 $pdficon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">'
@@ -135,7 +135,7 @@ foreach ($tutors as $tutor) {
         echo '</tr></thead><tbody>';
         foreach ($act['days'] as $day) {
             echo '<tr>';
-            echo html_writer::tag('td', userdate($day['date'], '%d/%m/%Y'));
+            echo html_writer::tag('td', userdate($day['date'], get_string('strftimedate', 'langconfig')));
             echo html_writer::tag('td', (int)$day['connections'], ['style' => 'text-align:center;']);
             echo html_writer::tag('td', userdate($day['first'], '%H:%M'));
             echo html_writer::tag('td', userdate($day['last'], '%H:%M'));

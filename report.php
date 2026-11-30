@@ -514,8 +514,8 @@ if (!$isdetail) {
 }
 
 // Get course dates
-$startdate = !empty($course->startdate) ? userdate($course->startdate, '%d/%m/%Y') : '-';
-$enddate   = !empty($course->enddate) ? userdate($course->enddate, '%d/%m/%Y') : '-';
+$startdate = !empty($course->startdate) ? userdate($course->startdate, get_string('strftimedate', 'langconfig')) : '-';
+$enddate   = !empty($course->enddate) ? userdate($course->enddate, get_string('strftimedate', 'langconfig')) : '-';
 
 // ($coursehours is loaded at the top of the file.)
 
@@ -609,6 +609,11 @@ foreach ($scorms as $sc) {
 }
 echo '      </select></label>';
 
+// Search field (global view only).
+if (!$isdetail) {
+    echo '<label class="filter-label" for="js-filter-search">' . get_string('searchreport', 'block_scormreport') . '
+        <input type="search" id="js-filter-search" class="form-control filter-select-wide" autocomplete="off"></label>';
+}
 // Company filter (JS, global view only).
 if (!$isdetail) {
     $companies = [];
@@ -683,6 +688,7 @@ if (!$isdetail) {
     'aptThreshold'    => $aptthreshold,
     'strViewtopics'   => get_string('viewtopics', 'block_scormreport'),
     'strHidetopics'   => get_string('hidetopics', 'block_scormreport'),
+    'locale' => str_replace('_', '-', current_language()),
     ];
 }
 
@@ -1233,7 +1239,9 @@ if ($isdetail) {
 
 
 
-$PAGE->requires->js_call_amd('block_scormreport/report', 'init', [$jsparams]);
+if (!$isdetail) {
+    $PAGE->requires->js_call_amd('block_scormreport/report', 'init', [$jsparams]);
+}
 
 // Settings button at the very bottom (site admins only).
 if (is_siteadmin()) {

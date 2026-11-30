@@ -33,10 +33,10 @@ if ($ADMIN->fulltree) {
     if ($valid && $expiry) {
         if ($ltype === 'trial') {
             $statushtml = '<div style="padding:10px 14px;border-radius:8px;background:#fff3cd;color:#856404;font-weight:600;">⏳ '
-                . get_string('license_trial_until', 'block_scormreport', userdate($expiry, '%d/%m/%Y')) . '</div>';
+                . get_string('license_trial_until', 'block_scormreport', userdate($expiry, get_string('strftimedate', 'langconfig'))) . '</div>';
         } else {
             $statushtml = '<div style="padding:10px 14px;border-radius:8px;background:#d4edda;color:#155724;font-weight:600;">✅ '
-                . get_string('license_active_until', 'block_scormreport', userdate($expiry, '%d/%m/%Y')) . '</div>';
+                . get_string('license_active_until', 'block_scormreport', userdate($expiry, get_string('strftimedate', 'langconfig'))) . '</div>';
         }
     } else {
         $statushtml = '<div style="padding:10px 14px;border-radius:8px;background:#f8d7da;color:#721c24;font-weight:600;">🔒 '

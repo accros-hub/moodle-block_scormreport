@@ -138,8 +138,8 @@ foreach ($detaildata as $row) {
         $lasts[]  = $row['lastaccess_ts'];
     }
 }
-$globalfirstaccess = !empty($firsts) ? userdate(min($firsts), '%d/%m/%Y %H:%M') : '-';
-$globallastaccess  = !empty($lasts) ? userdate(max($lasts), '%d/%m/%Y %H:%M') : '-';
+$globalfirstaccess = !empty($firsts) ? userdate(min($firsts), get_string('strftimedatetimeshort', 'langconfig')) : '-';
+$globallastaccess  = !empty($lasts) ? userdate(max($lasts), get_string('strftimedatetimeshort', 'langconfig')) : '-';
 
 $pctvistos    = $totalscorms > 0 ? round(($seen / $totalscorms) * 100, 1) : 0;
 $pctsuperados = $totalscorms > 0 ? round(($passed / $totalscorms) * 100, 1) : 0;
@@ -189,8 +189,8 @@ echo html_writer::link(
 );
 
 // Get course dates
-$startdate = !empty($course->startdate) ? userdate($course->startdate, '%d/%m/%Y') : '-';
-$enddate   = !empty($course->enddate) ? userdate($course->enddate, '%d/%m/%Y') : '-';
+$startdate = !empty($course->startdate) ? userdate($course->startdate, get_string('strftimedate', 'langconfig')) : '-';
+$enddate   = !empty($course->enddate) ? userdate($course->enddate, get_string('strftimedate', 'langconfig')) : '-';
 
 // ($coursehours is loaded at the top of the file.)
 
@@ -409,6 +409,7 @@ if (empty($detaildata)) {
 $PAGE->requires->js_call_amd('block_scormreport/student', 'init', [[
     'strViewtopics' => get_string('viewtopics', 'block_scormreport'),
     'strHidetopics' => get_string('hidetopics', 'block_scormreport'),
+    'locale' => str_replace('_', '-', current_language()),
     'passed'        => (int)$superados,
     'incomplete'    => (int)$incompletos,
     'notattempted'  => (int)$noiniciados,

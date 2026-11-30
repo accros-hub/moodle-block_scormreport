@@ -1,3 +1,10 @@
+## 1.12.9-v176 (2026-11-30) — MMRT-293
+
+- Add an accessible free-text search for visible report rows; it is accent-insensitive, literal (special characters are not treated as patterns), and combines with the existing filters.
+- Use the effective Moodle language for report sorting and displayed dates.
+- Prevent AMD initialization with missing parameters in filtered detail views.
+- Preserve the existing commercial licensing model: the 30-day free-trial term starts at license issuance.
+- Maintain declared support for Moodle 5.0–5.3.
 ## 1.12.9-v175 (2026-11-22) — MMRT-293
 
 - Confirm receipt of a trial request and explain that eligible requests receive a trial key by email.

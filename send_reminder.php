@@ -129,7 +129,7 @@ if ($action === 'send') {
 
             $alumnoname    = fullname($touser);
             $cursofullname = $course->fullname;
-            $fechahoy      = userdate(time(), '%d/%m/%Y');
+            $fechahoy      = userdate(time(), get_string('strftimedate', 'langconfig'));
             $pctvistosu   = $row['pctsuperados'];
 
             $personalmsg = $str('remindergreeting', $alumnoname) . "\n\n"
@@ -316,7 +316,7 @@ $previewheader = $str('remindergreeting', $previewname) . "\n\n";
 $previewfooter = "---\n"
     . $str('remindercourse', $course->fullname) . "\n"
     . $str('reminderprogress', $previewvistos) . "\n"
-    . $str('reminderdate', userdate(time(), '%d/%m/%Y'));
+    . $str('reminderdate', userdate(time(), get_string('strftimedate', 'langconfig')));
 
 
 $PAGE->requires->js_call_amd('block_scormreport/reminder', 'init', [[

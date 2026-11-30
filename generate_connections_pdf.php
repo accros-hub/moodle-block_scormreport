@@ -90,7 +90,7 @@ $pdf->SetXY(55, 7);
 $pdf->Cell($pw - 40, 6, strtoupper($str('connectionsreporttitle')), 0, 1, 'C');
 $pdf->SetFont('helvetica', '', 9);
 $pdf->SetXY(55, 16);
-$pdf->Cell($pw - 40, 5, $str('generatedon', userdate(time(), '%d/%m/%Y %H:%M')), 0, 1, 'C');
+$pdf->Cell($pw - 40, 5, $str('generatedon', userdate(time(), get_string('strftimedatetimeshort', 'langconfig'))), 0, 1, 'C');
 
 $pdf->SetTextColor(0, 0, 0);
 $pdf->SetY(36);
@@ -165,7 +165,7 @@ if (empty($daily)) {
         $pdf->SetFillColor($fill ? 245 : 255, $fill ? 248 : 255, $fill ? 252 : 255);
         $x = $pdf->GetX();
         $y = $pdf->GetY();
-        $pdf->MultiCell($cols[0], $rowh, userdate($d['first'], '%d/%m/%Y'), 1, 'C', $fill, 0, $x, $y, true, 0, false, true, $rowh, 'M');
+        $pdf->MultiCell($cols[0], $rowh, userdate($d['first'], get_string('strftimedate', 'langconfig')), 1, 'C', $fill, 0, $x, $y, true, 0, false, true, $rowh, 'M');
         $x += $cols[0];
         $pdf->MultiCell($cols[1], $rowh, userdate($d['first'], '%H:%M'), 1, 'C', $fill, 0, $x, $y, true, 0, false, true, $rowh, 'M');
         $x += $cols[1];

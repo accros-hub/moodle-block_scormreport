@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_scormreport';
-$plugin->version   = 2026112200;
+$plugin->version   = 2026113000;
 $plugin->requires  = 2025041400; // Moodle 5.0.0
 $plugin->supported = [500, 503];
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '1.12.9-v175';
+$plugin->release   = '1.12.9-v176';

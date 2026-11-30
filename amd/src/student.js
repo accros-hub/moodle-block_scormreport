@@ -26,6 +26,9 @@ define([], function() {
             var strViewtopics = params.strViewtopics;
             var strHidetopics = params.strHidetopics;
 
+            var sortLocale = params.locale || document.documentElement.lang || "en";
+            var localeCollator = new Intl.Collator(sortLocale, {sensitivity: "base"});
+
             // ── Donut chart (passed / incomplete / not attempted) ──
             /**
              * Draw the progress donut chart.
@@ -130,7 +133,7 @@ thickness = 26;
                     var numB = parseFloat(valB.replace(",", ".").replace("%", ""));
                     var result = (!isNaN(numA) && !isNaN(numB))
                         ? numA - numB
-                        : valA.localeCompare(valB, "es", {sensitivity: "base"});
+                        : localeCollator.compare(valA, valB);
                     return asc ? result : -result;
                 });
                 rows.forEach(function(r) {

@@ -151,7 +151,7 @@ class send_auto_reminders extends \core\task\scheduled_task {
                     ]) . "\n\n---\n"
                     . $str('remindercourse', $course->fullname) . "\n"
                     . $str('reminderprogress', $row['pctsuperados']) . "\n"
-                    . $str('reminderdate', userdate(time(), '%d/%m/%Y'));
+                    . $str('reminderdate', userdate(time(), get_string('strftimedate', 'langconfig')));
 
                 $eventdata = new \core\message\message();
                 $eventdata->component         = 'block_scormreport';
