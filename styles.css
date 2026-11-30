@@ -161,11 +161,11 @@
     font-weight: 600;
 }
 
-.block_scormreport .scorm-report-table .badge-success { background-color: #28a745; color: #fff; }
-.block_scormreport .scorm-report-table .badge-danger { background-color: #dc3545; color: #fff; }
-.block_scormreport .scorm-report-table .badge-warning { background-color: #ffc107; color: #333; }
-.block_scormreport .scorm-report-table .badge-secondary { background-color: #6c757d; color: #fff; }
-.block_scormreport .scorm-report-table .badge-info { background-color: #0073aa; color: #fff; }
+.block_scormreport .scorm-report-table .bg-success { background-color: #28a745; color: #fff; }
+.block_scormreport .scorm-report-table .bg-danger { background-color: #dc3545; color: #fff; }
+.block_scormreport .scorm-report-table .bg-warning { background-color: #ffc107; color: #333; }
+.block_scormreport .scorm-report-table .bg-secondary { background-color: #6c757d; color: #fff; }
+.block_scormreport .scorm-report-table .bg-info { background-color: #0073aa; color: #fff; }
 
 /* ── Responsive ── */
 @media (max-width: 768px) {

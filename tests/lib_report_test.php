@@ -119,23 +119,23 @@ final class lib_report_test extends \advanced_testcase {
      */
     public function test_badge_info(): void {
         $passed = block_scormreport_get_badge_info('passed');
-        $this->assertEquals('badge-success', $passed['badge']);
+        $this->assertEquals('bg-success', $passed['badge']);
 
         $completed = block_scormreport_get_badge_info('completed');
-        $this->assertEquals('badge-info', $completed['badge']);
+        $this->assertEquals('bg-info', $completed['badge']);
 
         $failed = block_scormreport_get_badge_info('failed');
-        $this->assertEquals('badge-danger', $failed['badge']);
+        $this->assertEquals('bg-danger', $failed['badge']);
 
         $incomplete = block_scormreport_get_badge_info('incomplete');
-        $this->assertEquals('badge-warning', $incomplete['badge']);
+        $this->assertEquals('bg-warning', $incomplete['badge']);
 
         $na = block_scormreport_get_badge_info('notattempted');
-        $this->assertEquals('badge-secondary', $na['badge']);
+        $this->assertEquals('bg-secondary', $na['badge']);
 
         // Unknown defaults to notattempted
         $unknown = block_scormreport_get_badge_info('something');
-        $this->assertEquals('badge-secondary', $unknown['badge']);
+        $this->assertEquals('bg-secondary', $unknown['badge']);
     }
 
     /**

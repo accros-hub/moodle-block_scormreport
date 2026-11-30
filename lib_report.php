@@ -898,16 +898,16 @@ function block_scormreport_escape_spreadsheet($value) {
 function block_scormreport_get_badge_info($status) {
     switch (strtolower(trim($status))) {
         case 'passed':
-            return ['badge' => 'badge-success', 'label' => get_string('passed', 'block_scormreport')];
+            return ['badge' => 'bg-success', 'label' => get_string('passed', 'block_scormreport')];
         case 'completed':
-            return ['badge' => 'badge-info', 'label' => get_string('completed', 'block_scormreport')];
+            return ['badge' => 'bg-info', 'label' => get_string('completed', 'block_scormreport')];
         case 'failed':
-            return ['badge' => 'badge-danger', 'label' => get_string('failed', 'block_scormreport')];
+            return ['badge' => 'bg-danger', 'label' => get_string('failed', 'block_scormreport')];
         case 'incomplete':
-            return ['badge' => 'badge-warning', 'label' => get_string('incomplete', 'block_scormreport')];
+            return ['badge' => 'bg-warning', 'label' => get_string('incomplete', 'block_scormreport')];
         case 'notattempted':
         default:
-            return ['badge' => 'badge-secondary', 'label' => get_string('notattempted', 'block_scormreport')];
+            return ['badge' => 'bg-secondary', 'label' => get_string('notattempted', 'block_scormreport')];
     }
 }
 
@@ -927,7 +927,7 @@ function block_scormreport_calc_deadline_status(float $pctsuperados, int $startd
     if (!$startdate || !$enddate || $enddate <= $startdate) {
         return [
             'status' => 'nodate',
-            'badge'  => 'badge-secondary',
+            'badge'  => 'bg-secondary',
             'label'  => get_string('deadline_nodate', 'block_scormreport'),
             'pctdeadline' => 0,
             'gap' => 0,
@@ -938,7 +938,7 @@ function block_scormreport_calc_deadline_status(float $pctsuperados, int $startd
     if ($now > $enddate) {
         return [
             'status' => 'finished',
-            'badge'  => $pctsuperados >= 100 ? 'badge-success' : 'badge-danger',
+            'badge'  => $pctsuperados >= 100 ? 'bg-success' : 'bg-danger',
             'label'  => get_string('deadline_finished', 'block_scormreport'),
             'pctdeadline' => 100,
             'gap' => 100 - $pctsuperados,
@@ -949,7 +949,7 @@ function block_scormreport_calc_deadline_status(float $pctsuperados, int $startd
     if ($now < $startdate) {
         return [
             'status' => 'ontrack',
-            'badge'  => 'badge-success',
+            'badge'  => 'bg-success',
             'label'  => get_string('deadline_ontrack', 'block_scormreport'),
             'pctdeadline' => 0,
             'gap' => 0 - $pctsuperados,
@@ -965,7 +965,7 @@ function block_scormreport_calc_deadline_status(float $pctsuperados, int $startd
     if ($gap > $tolerance) {
         return [
             'status' => 'atrisk',
-            'badge'  => 'badge-danger',
+            'badge'  => 'bg-danger',
             'label'  => get_string('deadline_atrisk', 'block_scormreport'),
             'pctdeadline' => $pctdeadline,
             'gap' => round($gap, 1),
@@ -973,7 +973,7 @@ function block_scormreport_calc_deadline_status(float $pctsuperados, int $startd
     } else if ($gap > 0) {
         return [
             'status' => 'tight',
-            'badge'  => 'badge-warning',
+            'badge'  => 'bg-warning',
             'label'  => get_string('deadline_tight', 'block_scormreport'),
             'pctdeadline' => $pctdeadline,
             'gap' => round($gap, 1),
@@ -981,7 +981,7 @@ function block_scormreport_calc_deadline_status(float $pctsuperados, int $startd
     } else {
         return [
             'status' => 'ontrack',
-            'badge'  => 'badge-success',
+            'badge'  => 'bg-success',
             'label'  => get_string('deadline_ontrack', 'block_scormreport'),
             'pctdeadline' => $pctdeadline,
             'gap' => round($gap, 1),

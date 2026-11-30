@@ -329,7 +329,7 @@ if (empty($detaildata)) {
 
         $namecell = htmlspecialchars($row['scormname']);
         if ($row['multisco']) {
-            $namecell .= ' <span class="badge badge-info ms-1 badge-multisco">' . get_string('multisco', 'block_scormreport') . '</span>';
+            $namecell .= ' <span class="badge bg-info ms-1 badge-multisco">' . get_string('multisco', 'block_scormreport') . '</span>';
             $namecell .= ' <button class="btn btn-xs btn-outline-info ms-1 sco-toggle-s btn-toggle"
                 data-target="ssco-detail-' . $srowindex . '"
                 >' . get_string('viewtopics', 'block_scormreport') . '</button>';

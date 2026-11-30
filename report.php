@@ -929,8 +929,8 @@ if (!$isdetail) {
                 . ($showcol('lastaccess') ? '<td data-sort="' . ($row['lastaccess_ts'] ?? 0) . '">' . $row['lastaccess']  . '</td>' : '')
                 . ($showcol('progresscolumn') ? '<td class="text-center">'
                     . ($pspct >= $aptthreshold
-                        ? '<span class="badge badge-success badge-apt">▲ ' . $progressoklabel . '</span>'
-                        : '<span class="badge badge-danger badge-apt">▼ ' . $progressnolabel . '</span>')
+                        ? '<span class="badge bg-success badge-apt">▲ ' . $progressoklabel . '</span>'
+                        : '<span class="badge bg-danger badge-apt">▼ ' . $progressnolabel . '</span>')
                     . '</td>' : '');
 
             // Deadline traffic-light (optional column).
@@ -1041,7 +1041,7 @@ if (!$isdetail) {
                     $hasinteractions = !empty($sd['interactions']);
 
                     if ($sd['multisco']) {
-                        $sdname .= ' <span class="badge badge-info ms-1 badge-multisco">' . get_string('multisco', 'block_scormreport') . '</span>';
+                        $sdname .= ' <span class="badge bg-info ms-1 badge-multisco">' . get_string('multisco', 'block_scormreport') . '</span>';
                     }
                     // If the SCORM has test interactions, show "View answers".
                     // Otherwise, if it is Multi-SCO, show "View SCOs".
@@ -1082,11 +1082,11 @@ if (!$isdetail) {
                             $qn++;
                             $res = strtolower(trim($inter['result']));
                             if ($res === 'correct') {
-                                $resbadge = '<span class="badge badge-success">✓ ' . get_string('answercorrect', 'block_scormreport') . '</span>';
+                                $resbadge = '<span class="badge bg-success">✓ ' . get_string('answercorrect', 'block_scormreport') . '</span>';
                             } else if ($res === 'incorrect' || $res === 'wrong') {
-                                $resbadge = '<span class="badge badge-danger">✗ ' . get_string('answerincorrect', 'block_scormreport') . '</span>';
+                                $resbadge = '<span class="badge bg-danger">✗ ' . get_string('answerincorrect', 'block_scormreport') . '</span>';
                             } else {
-                                $resbadge = '<span class="badge badge-secondary">' . htmlspecialchars($inter['result']) . '</span>';
+                                $resbadge = '<span class="badge bg-secondary">' . htmlspecialchars($inter['result']) . '</span>';
                             }
                             echo '<tr>
                                 <td class="sco-cell-mono" style="text-align:center;">' . $qn . '</td>
@@ -1165,7 +1165,7 @@ if ($isdetail) {
             // Name column: add Multi-SCO badge and expand button if applicable
             $namecell = htmlspecialchars($row['scormname']);
             if ($row['multisco']) {
-                $namecell .= ' <span class="badge badge-info ms-1 badge-multisco">' . get_string('multisco', 'block_scormreport') . '</span>';
+                $namecell .= ' <span class="badge bg-info ms-1 badge-multisco">' . get_string('multisco', 'block_scormreport') . '</span>';
                 $namecell .= ' <button class="btn btn-xs btn-outline-info ms-1 sco-toggle btn-toggle" aria-expanded="false"
                     data-target="sco-detail-' . $rowindex . '"
                     >' . get_string('viewtopics', 'block_scormreport') . '</button>';

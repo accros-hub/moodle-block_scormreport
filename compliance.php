@@ -286,8 +286,8 @@ foreach ($stats as $item) {
     ))->out(false);
     $item['pctcolor'] = $item['pctapto'] >= 80 ? '#28a745'
         : ($item['pctapto'] >= 50 ? '#ffc107' : '#dc3545');
-    $item['riskclass'] = $item['risk'] > 0 ? 'badge-danger' : 'badge-success';
-    $item['noclass'] = $item['noactivity'] > 0 ? 'badge-warning' : 'badge-success';
+    $item['riskclass'] = $item['risk'] > 0 ? 'bg-danger' : 'bg-success';
+    $item['noclass'] = $item['noactivity'] > 0 ? 'bg-warning' : 'bg-success';
     $item['fullreport'] = $str('fullreport');
     $courses[] = $item;
 }

@@ -1,3 +1,8 @@
+## 1.12.9-v177 (2026-12-01) - MMRT-293
+
+- Replace deprecated Bootstrap badge variant classes with supported background utilities to prevent Moodle 5.3 deprecation warnings in reports.
+- Preserve the report status colors and contrast across Moodle 5.0-5.3.
+
 ## 1.12.9-v176 (2026-11-30) — MMRT-293
 
 - Add an accessible free-text search for visible report rows; it is accent-insensitive, literal (special characters are not treated as patterns), and combines with the existing filters.
