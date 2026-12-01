@@ -2,7 +2,7 @@ name: Moodle plugin checks
 
 on:
   push:
-    branches: [main, fix/mmrt-293-review]
+    branches: [main, fix/mmrt-293-review, 'release/**']
   pull_request:
 
 jobs:
