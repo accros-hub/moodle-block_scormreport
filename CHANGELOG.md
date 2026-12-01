@@ -1,3 +1,9 @@
+## 1.12.9-v178 (2026-12-01) - MMRT-293
+
+- Correct Moodle PHPCS GPL header formatting in the Spanish language file.
+- Fix required blank-line spacing after file docblocks in upgrade.php and lib_report.php.
+- No functional behavior or translations changed.
+
 ## 1.12.9-v177 (2026-12-01) - MMRT-293
 
 - Replace deprecated Bootstrap badge variant classes with supported background utilities to prevent Moodle 5.3 deprecation warnings in reports.
